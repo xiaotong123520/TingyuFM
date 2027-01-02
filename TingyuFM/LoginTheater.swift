@@ -121,10 +121,10 @@ struct LoginTheaterView: View {
                 if let via { path.addQuadCurve(to: b, control: via) } else { path.addLine(to: b) }
                 c.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: size, lineCap: .round))
             }
-            func face(_ x: CGFloat, _ y: CGFloat, delay: CGFloat, smile: CGFloat) {
+            func face(_ x: CGFloat, _ y: CGFloat, delay: CGFloat, smile: CGFloat, isBox: Bool = false) {
                 let look = glance(delay)
                 let cycle = (clock + delay * 9).truncatingRemainder(dividingBy: 3.7)
-                let blink = max(0, 1 - abs(cycle - 2.3) / 0.105)
+                let blink = isBox && !secret && !celebrating ? 0 : max(0, 1 - abs(cycle - 2.3) / 0.105)
                 let shock = secret ? ease(5.18,5.29) - ease(5.45,5.7) : 0
                 let shut = max(blink, laugh ? smile : 0)
                 let open = 1 - shut
@@ -132,7 +132,7 @@ struct LoginTheaterView: View {
                     let eye = x + side * 8
                     shape(eye, y, 14, 1 + 14*open, 7, .white.opacity(open))
                     let pupil = eye + 3 - look * 6
-                    shape(pupil, y + peek * 3 * open, 6, 1 + 6*open, 3, ink.opacity(open))
+                    shape(pupil, y + (isBox ? 0 : peek) * 3 * open, 6, 1 + 6*open, 3, ink.opacity(open))
                     stroke(.init(x: eye-5, y: y), .init(x: eye+5, y: y), ink.opacity(shut), 2,
                            via: .init(x: eye, y: y-5*shut))
                     let brow = y - 10 - shock*3 + smile*2
@@ -250,7 +250,7 @@ struct LoginTheaterView: View {
                 shape(0,11,30,10,4,ink)
                 for i in -2...2 { shape(CGFloat(i)*5,11,4,6,1,.white) }
             } else {
-                face(0,-5,delay: 0.14, smile: celebrating ? 1 : lift)
+                face(0,-5,delay: 0.14, smile: celebrating ? 1 : lift, isBox: true)
                 if !celebrating {
                     for side: CGFloat in [-1,1] {
                         let y: CGFloat = lift > 0.5 ? -9 : -8

@@ -254,7 +254,6 @@ private struct SignInScreen: View {
             resendAfter = Date().addingTimeInterval(60)
             code = ""
             revealCode = false
-            codeFocused = true
         }
     }
 
@@ -284,7 +283,6 @@ private struct SignInScreen: View {
             if !access.loggedIn {
                 celebrating = false
                 code = ""
-                codeFocused = true
             }
             verifying = false
         }

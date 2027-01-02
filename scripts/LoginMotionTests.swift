@@ -4,6 +4,17 @@ import Foundation
 struct LoginMotionTests {
     static func main() {
         var motion = LoginMotion()
+        var demo = LoginMotion()
+        for (mode, start) in [(LoginMotion.Mode.idle, 0.0), (.email, 1.0), (.idle, 5.0)] {
+            demo.change(to: mode, at: start)
+            for tick in 0...120 {
+                let f = demo.frame(at: start + Double(tick)/600)
+                precondition(!f.acting && f.lift == 0 && f.turn == 0 && f.reach == 0)
+            }
+        }
+        demo.change(to: .code, at: 5.25)
+        precondition(demo.frame(at: 5.25).acting && demo.frame(at: 5.25).t == 0)
+        precondition(demo.frame(at: 7.4).lift > 0)
         motion.change(to: .email, at: 0)
         precondition(motion.frame(at: 1).peek == 1)
         motion.change(to: .code, at: 1)
